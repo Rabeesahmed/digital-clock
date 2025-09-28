@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Digital Clock with Toggle</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #830f0f;
+      margin: 0;
+    }
+    #clock {
+      font-family: Arial, sans-serif;
+      font-size: 60px;
+      color: #333;
+      background: white;
+      padding: 20px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #333;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #555;
+    }
+  </style>
+</head>
+<body>
+  <div id="clock">00:00:00</div>
+  <button id="toggleBtn">Switch to 12-hour</button>
+
+  <script>
+    let is24Hour = true; // default: 24-hour format
+
+    function updateClock() {
+      let now = new Date();
+      let h = now.getHours();
+      let m = String(now.getMinutes()).padStart(2, '0');
+      let s = String(now.getSeconds()).padStart(2, '0');
+      let ampm = "";
+
+      if (!is24Hour) {
+        ampm = h >= 12 ? " PM" : " AM";
+        h = h % 12;
+        if (h === 0) h = 12; // midnight or noon
+      }
+      h = String(h).padStart(2, '0');
+
+      document.getElementById("clock").textContent = `${h}:${m}:${s}${ampm}`;
+    }
+
+    // Toggle button
+    document.getElementById("toggleBtn").addEventListener("click", function() {
+      is24Hour = !is24Hour;
+      this.textContent = is24Hour ? "Switch to 12-hour" : "Switch to 24-hour";
+      updateClock();
+    });
+
+    updateClock(); // run once
+    setInterval(updateClock, 1000); // update every second
+  </script>
+</body>
+</html>
